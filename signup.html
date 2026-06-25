@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - CG Infinity</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <div class="logo-badge">CG</div>
+            <span class="logo-name">CG <em>Infinity</em></span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html" class="btn-login">Login</a></li>
+        </ul>
+    </nav>
+    <div class="page-wrapper">
+        <div class="auth-wrap">
+            <div class="auth-box wide">
+
+                <h2>Create Account</h2>
+                <p class="tagline">Join the CG Infinity community today</p>
+
+                <form id="signupForm" novalidate>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="John Doe" required>
+                        </div>
+                        <div class="field">
+                            <label for="contact">Contact Number</label>
+                            <input type="tel" id="contact" name="contact" placeholder="+1 555 000 0000" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" name="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="non-binary">Non-binary</option>
+                                <option value="prefer-not">Prefer not to say</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="experience">Experience Level</label>
+                            <select id="experience" name="experience" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="fresher">Fresher</option>
+                                <option value="0-1">0 - 1 year</option>
+                                <option value="1-2">1 - 2 years</option>
+                                <option value="2-5">2 - 5 years</option>
+                                <option value="5+">5+ years</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="newPassword">Password</label>
+                            <input type="password" id="newPassword" name="password" placeholder="Create a password" required>
+                        </div>
+                        <div class="field">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-main">Register</button>
+                    <button type="button" id="resetBtn" class="btn-ghost">Reset Form</button>
+                    <button type="button" onclick="window.location.href='login.html'" class="btn-outline">&#8592; Back to Login</button>
+
+                </form>
+
+                <p class="auth-footer">
+                    Already have an account? <a href="login.html">Log in here</a>
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-brand">CG INFINITY</div>
+        <div class="footer-divider"></div>
+        <p>&#9679; Established in 1998 &nbsp;|&nbsp; Headquarters: Texas, USA</p>
+        <p>Empowering talent across the globe, one internship at a time.</p>
+        <nav class="footer-nav">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </footer>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const gender = document.getElementById('gender').value;
+            const exp = document.getElementById('experience').value;
+            const contact = document.getElementById('contact').value.trim();
+            const pass = document.getElementById('newPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+
+            if (!name || !email || !gender || !exp || !contact || !pass || !confirm) {
+                alert('Please fill in all the fields before registering.');
+                return;
+            }
+
+            if (pass !== confirm) {
+                alert('Passwords do not match. Please try again.');
+                document.getElementById('confirmPassword').focus();
+                return;
+            }
+
+            if (pass.length < 6) {
+                alert('Password must be at least 6 characters long.');
+                return;
+            }
+
+            alert('Registration successful! Welcome to CG Infinity, ' + name + '!');
+            window.location.href = 'login.html';
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', function () {
+            document.getElementById('signupForm').reset();
+        });
+    </script>
+
+</body>
+</html>
